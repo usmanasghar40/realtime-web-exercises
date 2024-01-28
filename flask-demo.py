@@ -12,4 +12,4 @@ def hello_world():
     d['Query']=str(request.args['Query'])
     return jsonify(d)
 if __name__=='__main__':
-    app.run(port=8000)
+    app.run(debug=True)
