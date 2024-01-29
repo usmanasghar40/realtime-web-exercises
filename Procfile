@@ -1,1 +1,1 @@
-web: gunicorn flaskdemo:app
+web: gunicorn app:app
