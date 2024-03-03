@@ -100,4 +100,4 @@ def disconnect():
     print(f"{name} has left the room {room}")
 
 if __name__ == "__main__":
-    socketio.run(app, debug=False,port=5002)
+    socketio.run(app)
