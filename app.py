@@ -2,10 +2,12 @@ from flask import Flask, render_template
 from flask_socketio import SocketIO, join_room,leave_room
 import os
 from openai import OpenAI
+from flask_cors import CORS  # Import CORS
 client=OpenAI(api_key=os.environ.get('OPENAI_API_KEY'))
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'secret!'
+CORS(app)  # Enable CORS for all routes
 socketio = SocketIO(app)
 @app.route('/')
 def index():
