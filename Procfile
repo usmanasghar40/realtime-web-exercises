@@ -1,1 +1,1 @@
-web: gunicorn -b 0.0.0.0:86638 app:app
+web: gunicorn -b 0.0.0.0:65535 app:app
