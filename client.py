@@ -14,6 +14,6 @@ def my_message(data):
 def disconnect():
     print('disconnected from server')
 
-sio.connect('http://localhost:5002')
+sio.connect('https://chat-app-ai-674ed239b4ab.herokuapp.com/')
 sio.emit("my_message","Hi")
 sio.wait()
