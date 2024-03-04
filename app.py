@@ -44,4 +44,4 @@ def leave(data):
     print(f"User left room: {room}")
 
 if __name__ == '__main__':
-    socketio.run(app, debug=True,port=5077)
+    socketio.run(app)
