@@ -1,19 +1,24 @@
+import asyncio
 import socketio
 
-sio = socketio.Client()
+sio = socketio.AsyncClient()
 
 @sio.event
-def connect():
+async def connect():
     print('connection established')
 
 @sio.event
-def my_message(data):
+async def my_message(data):
     print('message received with ', data)
+    await sio.emit('my response', {'response': 'my response'})
 
 @sio.event
-def disconnect():
+async def disconnect():
     print('disconnected from server')
 
-sio.connect('https://chat-app-ai-674ed239b4ab.herokuapp.com/')
-sio.emit("my_message","Hi")
-sio.wait()
+async def main():
+    await sio.connect('http://0.0.0.0:8080')
+    await sio.wait()
+
+if __name__ == '__main__':
+    asyncio.run(main())

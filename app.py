@@ -1,26 +1,29 @@
-import eventlet
+from aiohttp import web
 import socketio
-import os
 
-sio = socketio.Server()
-app = socketio.WSGIApp(sio, static_files={
-    '/': {'content_type': 'text/html', 'filename': 'index.html'}
-})
+sio = socketio.AsyncServer()
+app = web.Application()
+sio.attach(app)
+
+async def index(request):
+    """Serve the client-side application."""
+    with open('static/index.html') as f:
+        return web.Response(text=f.read(), content_type='text/html')
 
 @sio.event
 def connect(sid, environ):
-    print('connect ', sid)
+    print("connect ", sid)
 
 @sio.event
-def my_message(sid, data):
-    print('messagesss', data)
-    sio.emit("my_message","Ok")
+async def chat_message(sid, data):
+    print("message ", data)
 
 @sio.event
 def disconnect(sid):
     print('disconnect ', sid)
 
-if __name__ == '__main__':
-    port = int(os.environ.get("PORT", 5002))  # Get the PORT environment variable, default to 5002
+app.router.add_static('/static', 'static')
+app.router.add_get('/', index)
 
-    eventlet.wsgi.server(eventlet.listen(('', port)), app)
+if __name__ == '__main__':
+    web.run_app(app)
