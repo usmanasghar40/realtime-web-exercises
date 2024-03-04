@@ -1,1 +1,1 @@
-web: gunicorn -b 127.0.0.1:5000 app:app
+web: gunicorn -b https://chat-app-ai-5eed9d1495e8.herokuapp.com:5001 app:app
