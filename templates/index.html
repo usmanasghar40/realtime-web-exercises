@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask-SocketIO Demo</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script type="text/javascript" charset="utf-8">
+        document.addEventListener('DOMContentLoaded', (event) => {
+            var socket = io.connect('http://' + document.domain + ':' + location.port);
+
+            socket.on('connect', function() {
+                console.log('Connected to the server!');
+                socket.send('Client connected!');
+            });
+
+            socket.on('message', function(data) {
+                console.log('Received message: ' + data);
+            });
+        });
+    </script>
+</head>
+<body>
+    <h1>Flask-SocketIO Demo</h1>
+</body>
+</html>
