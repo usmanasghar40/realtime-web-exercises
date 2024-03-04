@@ -21,6 +21,6 @@ def disconnect(sid):
     print('disconnect ', sid)
 
 if __name__ == '__main__':
-    port = int(os.environ.get('PORT', 5002))  # Get the PORT environment variable, default to 5002
+    port = int(os.environ.get("PORT", 5002))  # Get the PORT environment variable, default to 5002
 
     eventlet.wsgi.server(eventlet.listen(('', port)), app)
